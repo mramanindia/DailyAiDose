@@ -4,9 +4,9 @@ Reads the newest markdown file from data/summaries/, reformats it into a
 compact chat-friendly message (no oversized headings, bold linked titles,
 small footer), and sends it via the ClickUp API v3.
 
-On a quiet day (no items, or a single item) the message carries a brain
-teaser instead of an apology, with the answer posted as a reply in the
-message thread so the channel can guess first.
+On a quiet day (no items, or a single item) the message says what was
+scanned and stays short. Puzzles live in the Friday post only
+(scripts/post_friday_puzzle.py).
 
 Required environment variables:
     CLICKUP_API_TOKEN     Personal API token (Settings -> Apps -> API Token)
@@ -15,19 +15,14 @@ Required environment variables:
 """
 
 import argparse
-import asyncio
-import os
 import re
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-import httpx
-
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.ai.puzzle import Puzzle, get_puzzle  # noqa: E402
+from src.services import clickup_chat  # noqa: E402
 
 # ClickUp chat messages are capped well above this; stay conservative so the
 # message stays readable in the chat pane.
@@ -156,14 +151,12 @@ def _format_sparse_message(
     header: str,
     items: list[dict],
     total_fetched: int | None,
-    puzzle: Puzzle | None,
 ) -> str:
     """Build the message for a day with nothing, or one story, to report.
 
-    A quiet day still has to be worth opening, so the message says what was
-    scanned and then hands over a brain teaser. The digest stats line and the
-    category chart are dropped: "1 pick from 294 items" undersells the one
-    story that did make it.
+    The message says what was scanned and keeps any lone story. The digest
+    stats line and the category chart are dropped: "1 pick from 294 items"
+    undersells the one story that did make it.
     """
     scanned = (
         f"Scanned {total_fetched} items today"
@@ -171,35 +164,17 @@ def _format_sparse_message(
         else "Scanned the feeds today"
     )
     if items:
-        lead = f"{scanned} and found just one thing worth sharing"
-        lead += ", so here's a brain teaser to go with it." if puzzle else "."
+        lead = f"{scanned} and found just one thing worth sharing."
     else:
-        lead = f"{scanned} and found nothing worth sharing here"
-        lead += ", so here's a brain teaser for you instead." if puzzle else "."
+        lead = f"{scanned} and found nothing worth sharing here."
 
     sections = [f"{header}\n\n{lead}"]
     sections.extend(_format_item(item) for item in items)
-    if puzzle is not None:
-        sections.append(f"{puzzle.prompt}\n\nAnswer's in the thread.")
     sections.append(FOOTER)
     return f"\n\n{SPACER}\n\n".join(sections)
 
 
-def format_answer_reply(puzzle: Puzzle) -> str:
-    """The threaded reply carrying the puzzle answer."""
-    return f"**Answer:** {puzzle.answer}"
-
-
-def count_items(digest_md: str) -> int:
-    """How many stories the digest holds, without building the message."""
-    return sum(
-        1 for line in digest_md.splitlines() if _ITEM_HEADING_RE.match(line.rstrip())
-    )
-
-
-def format_chat_message(
-    digest_md: str, date: str, puzzle: Puzzle | None = None
-) -> str:
+def format_chat_message(digest_md: str, date: str) -> str:
     """Convert the digest markdown into a simple, readable chat message.
 
     ## DailyAiDose for Unloq, 17 July 2026
@@ -221,7 +196,7 @@ def format_chat_message(
     out as attendable and time-bound.
 
     Fewer than two stories takes the sparse layout instead, which leads with
-    the scan count and carries a brain teaser.
+    the scan count.
     """
     header = f"## {HEADER_TITLE}, {date}"
     subtitle = ""
@@ -287,7 +262,7 @@ def format_chat_message(
     # A quiet day drops the digest's own intro prose, which is written for
     # whoever is tuning the pipeline rather than for the channel.
     if len(items) < 2:
-        return _format_sparse_message(header, items, total_fetched, puzzle)
+        return _format_sparse_message(header, items, total_fetched)
 
     intro = [header]
     if subtitle:
@@ -315,63 +290,6 @@ def format_chat_message(
     return f"\n\n{SPACER}\n\n".join(sections)
 
 
-def _load_ai_config():
-    """AI config for puzzle generation, or None to fall back to the bank."""
-    try:
-        from src.storage.manager import StorageManager
-
-        ai_config = StorageManager().load_config().ai
-    except Exception as exc:  # missing config.json, bad JSON, anything
-        print(f"No AI config for puzzle generation ({exc}); using the bank.")
-        return None
-
-    if not os.environ.get(ai_config.api_key_env or ""):
-        print(
-            f"{ai_config.api_key_env} is not set; using the puzzle bank."
-        )
-        return None
-    return ai_config
-
-
-def _post(url: str, payload: dict, token: str, label: str) -> dict | None:
-    """POST to ClickUp with retries, returning the response body on success.
-
-    ClickUp occasionally returns transient 5xx errors; retry a few times
-    before giving up.
-    """
-    attempts = 3
-    for attempt in range(1, attempts + 1):
-        response = httpx.post(
-            url,
-            headers={"Authorization": token, "Content-Type": "application/json"},
-            json=payload,
-            timeout=30,
-        )
-        print(
-            f"ClickUp {label} response (attempt {attempt}/{attempts}): "
-            f"{response.status_code} {response.text[:300]}"
-        )
-        if response.is_success:
-            try:
-                body = response.json()
-            except ValueError:
-                return {}
-            return body if isinstance(body, dict) else {}
-        if response.status_code < 500:
-            break  # client error, retrying the same payload will not help
-        if attempt < attempts:
-            time.sleep(10 * attempt)
-    return None
-
-
-def _message_id(body: dict) -> str | None:
-    """Pull the created message id out of a ClickUp response body."""
-    for candidate in (body, body.get("data") if isinstance(body, dict) else None):
-        if isinstance(candidate, dict) and candidate.get("id"):
-            return str(candidate["id"])
-    return None
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Post the latest daily summary to a ClickUp chat channel."
@@ -379,7 +297,7 @@ def main() -> int:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Print the message and any thread reply instead of posting.",
+        help="Print the message instead of posting it.",
     )
     args = parser.parse_args()
 
@@ -399,65 +317,17 @@ def main() -> int:
 
     digest_md = summary_path.read_text(encoding="utf-8") if summary_path else ""
 
-    # Nothing to report, or a single story, gets a brain teaser alongside it.
-    puzzle = None
-    if count_items(digest_md) < 2:
-        puzzle = asyncio.run(get_puzzle(today, _load_ai_config()))
-        if puzzle is None:
-            print("No puzzle available; posting the quiet day message plain.")
-        else:
-            print(f"Quiet day: using a {puzzle.source} puzzle.")
-
-    content = truncate_markdown(
-        format_chat_message(digest_md, date, puzzle), MAX_CHARS
-    )
+    content = truncate_markdown(format_chat_message(digest_md, date), MAX_CHARS)
 
     if args.dry_run:
-        print("\n===== message =====\n")
         print(content)
-        if puzzle is not None:
-            print("\n===== thread reply =====\n")
-            print(format_answer_reply(puzzle))
         return 0
 
-    token = os.environ.get("CLICKUP_API_TOKEN")
-    workspace_id = os.environ.get("CLICKUP_WORKSPACE_ID")
-    channel_id = os.environ.get("CLICKUP_CHANNEL_ID")
-    if not all([token, workspace_id, channel_id]):
-        print(
-            "ClickUp delivery not fully configured "
-            "(need CLICKUP_API_TOKEN, CLICKUP_WORKSPACE_ID, CLICKUP_CHANNEL_ID) "
-            "- skipping."
-        )
+    target = clickup_chat.target_from_env()
+    if target is None:
         return 0
-
-    base = f"https://api.clickup.com/api/v3/workspaces/{workspace_id}/chat"
-    body = _post(
-        f"{base}/channels/{channel_id}/messages",
-        {"type": "message", "content": content, "content_format": "text/md"},
-        token,
-        "message",
-    )
-    if body is None:
+    if clickup_chat.send_message(target, content) is None:
         return 1
-
-    # The answer goes in the thread so the channel can guess first. A failed
-    # reply is not worth failing the run over: the puzzle is already posted.
-    if puzzle is not None:
-        message_id = _message_id(body)
-        if message_id is None:
-            print("No message id in the response; skipping the answer reply.")
-        elif _post(
-            f"{base}/messages/{message_id}/replies",
-            {
-                "type": "message",
-                "content": format_answer_reply(puzzle),
-                "content_format": "text/md",
-            },
-            token,
-            "answer reply",
-        ) is None:
-            print("Puzzle posted, but the answer reply failed to send.")
 
     return 0
 

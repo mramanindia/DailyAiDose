@@ -1,0 +1,110 @@
+name: Friday Puzzle
+
+# Friday 14:00 IST: post this week's puzzle to the ClickUp channel.
+# Monday 10:00 IST: reply in that puzzle's thread with the answers.
+#
+# IST has no daylight saving, so the UTC targets never move:
+#   14:00 IST = 08:30 UTC    10:00 IST = 04:30 UTC
+#
+# GitHub starts scheduled runs late (sometimes hours), so each job is
+# dispatched early and then holds until the target time, the same trick the
+# daily digest uses. A later backup run covers a dropped early run; the
+# script itself refuses to post twice, so the backup is harmless otherwise.
+
+on:
+  schedule:
+    - cron: '17 5 * * 5'   # Fri 10:47 IST, holds until 14:00 IST
+    - cron: '47 8 * * 5'   # Fri backup
+    - cron: '23 2 * * 1'   # Mon 07:53 IST, holds until 10:00 IST
+    - cron: '53 4 * * 1'   # Mon backup
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "post = this week's puzzle, reveal = last puzzle's answers"
+        type: choice
+        options: [post, reveal]
+        default: post
+      dry_run:
+        description: "Print the message in the log instead of sending it"
+        type: boolean
+        default: true
+
+concurrency:
+  group: friday-puzzle
+  cancel-in-progress: false
+
+jobs:
+  puzzle:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # commits data/puzzle_state.json back to main
+
+    steps:
+      - name: Work out what to do
+        id: plan
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            mode="${{ inputs.mode }}"
+          elif [ "$(date -u +%u)" = "5" ]; then
+            mode=post
+          else
+            mode=reveal
+          fi
+          if [ "$mode" = "post" ]; then target="08:30"; else target="04:30"; fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+          echo "Mode: $mode (target $target UTC)"
+
+      - name: Hold until the target time
+        if: github.event_name == 'schedule'
+        run: |
+          target=$(date -u -d "today ${{ steps.plan.outputs.target }}" +%s)
+          now=$(date -u +%s)
+          if [ "$now" -lt "$target" ]; then
+            echo "Holding $(( (target - now) / 60 )) min until ${{ steps.plan.outputs.target }} UTC."
+            sleep $(( target - now ))
+          else
+            echo "Already past ${{ steps.plan.outputs.target }} UTC; going now."
+          fi
+
+      # Check out after the hold so the state file includes anything the
+      # daily digest pushed in the meantime.
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Send to ClickUp
+        env:
+          CLICKUP_API_TOKEN: ${{ secrets.CLICKUP_API_TOKEN }}
+          # Unloq workspace, "knowledge sharing - learning" channel.
+          CLICKUP_WORKSPACE_ID: "90151879889"
+          CLICKUP_CHANNEL_ID: "2kyqh16h-15335"
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            uv run python scripts/post_friday_puzzle.py "${{ steps.plan.outputs.mode }}" --dry-run
+          else
+            uv run python scripts/post_friday_puzzle.py "${{ steps.plan.outputs.mode }}"
+          fi
+
+      - name: Persist puzzle state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f data/puzzle_state.json ]; then
+            git add data/puzzle_state.json
+          fi
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: record friday puzzle ${{ steps.plan.outputs.mode }} for $(date -u +%F)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

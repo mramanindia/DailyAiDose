@@ -1,204 +1,544 @@
 {
   "puzzles": [
     {
-      "id": "notebook-pen",
-      "prompt": "A notebook and a pen cost ₹110 together. The notebook costs ₹100 more than the pen.\n\nHow much does the pen cost?",
-      "answer": "₹5. Most people say ₹10, but that would make the notebook ₹110 and ₹120 in total. Pen ₹5, notebook ₹105."
+      "id": "ferry-fiasco",
+      "emoji": "⛴️",
+      "title": "The Ferry Fiasco",
+      "story": "Ferrywoman Fenella has three passengers to get across the river: a cat 🐈, a parrot 🦜 and a sack of sunflower seeds 🌻. Her boat is tiny. It fits Fenella plus ONE passenger, and only she can row.\n\nThe problem: leave the cat alone with the parrot and the parrot becomes lunch. Leave the parrot alone with the seeds and the seeds become lunch. Nobody misbehaves while Fenella is watching.",
+      "warmup": {
+        "q": "Who has to go on the very first trip, and why is it the only safe choice?",
+        "a": "The parrot. Take the cat first and the parrot eats the seeds. Take the seeds first and the cat eats the parrot. Cat and seeds are the only pair that can be left alone together."
+      },
+      "main": {
+        "q": "Get all three across with nobody eaten. What is the smallest number of river crossings, and what is the plan?",
+        "a": "7 crossings. Parrot over, row back empty, cat over, bring the parrot BACK, seeds over, row back empty, parrot over. (Swapping the cat and the seeds works too.) The move nobody expects: one passenger has to travel backwards."
+      },
+      "wildcard": {
+        "q": "The parrot can talk. What does it say on the trip where it gets rowed BACK to the start?",
+        "a": "House pick: \"I would like to speak to the manager.\""
+      }
     },
     {
-      "id": "rope-ladder",
-      "prompt": "A rope ladder hangs over the side of a ship, down into the water. The rungs are one foot apart, and exactly three of them are under water.\n\nThe tide rises one foot every hour. After four hours, how many rungs are under water?",
-      "answer": "Still three. The ship floats, so it rises with the tide and takes the ladder up with it."
+      "id": "biscuit-heist",
+      "emoji": "🍪",
+      "title": "The Great Biscuit Heist",
+      "story": "Somebody ate the LAST chocolate biscuit from the offsite snack table. Inspector Chai has three suspects, and each one makes a statement:\n\n🥭 Mango: \"I didn't eat it.\"\n🥝 Kiwi: \"Plum ate it.\"\n🍑 Plum: \"Kiwi is lying.\"\n\nThe Inspector knows two things for certain: exactly one suspect ate the biscuit, and exactly ONE of the three statements is true.",
+      "warmup": {
+        "q": "Can Kiwi and Plum both be telling the truth? Can they both be lying?",
+        "a": "Neither. Plum says Kiwi is lying, so if one of them is truthful the other cannot be. Exactly one of Kiwi and Plum is telling the truth."
+      },
+      "main": {
+        "q": "Who ate the biscuit?",
+        "a": "Mango! The one true statement is already used up by Kiwi or Plum (that's the warm-up), so Mango's \"I didn't eat it\" has to be the lie. That makes Kiwi's accusation false and Plum the only honest one. Guilty, with crumbs on the collar."
+      },
+      "wildcard": {
+        "q": "Which snack would you risk your reputation for?",
+        "a": "House pick: the last samosa. No jury would convict."
+      }
     },
     {
-      "id": "queue",
-      "prompt": "One English word sounds exactly the same when you remove four of its five letters.\n\nWhich word?",
-      "answer": "Queue. Drop the last four letters and the q on its own still sounds the same."
+      "id": "cat-video",
+      "emoji": "🐱",
+      "title": "The Cat Video That Ate the Internet",
+      "story": "On day 1, one person watches a video of a cat falling off a sofa. It is perfect. Every day, the number of people who have seen it DOUBLES. On day 30, everyone on the internet has seen it. 📈",
+      "warmup": {
+        "q": "On which day had exactly half the internet seen it?",
+        "a": "Day 29, not day 15! It doubles every day, so the day before everyone had seen it, half had."
+      },
+      "main": {
+        "q": "Rewind. Suppose TWO people had watched it on day 1 instead of one. On which day does it reach the whole internet now?",
+        "a": "Day 29. Starting with two people is just starting one day further along. Double the head start and you save a single day."
+      },
+      "wildcard": {
+        "q": "You get to make the whole internet watch one video. What is it?",
+        "a": "House pick: any video of a dog realising it is going to the park."
+      }
     },
     {
-      "id": "lily-pond",
-      "prompt": "A patch of lilies on a pond doubles in size every day. On day 30 it covers the whole pond.\n\nOn which day did it cover half the pond?",
-      "answer": "Day 29. It doubles, so the day before it was full it was half."
+      "id": "one-umbrella",
+      "emoji": "☔",
+      "title": "One Umbrella, Four Teammates",
+      "story": "The team offsite is over and the sky has opened. Four teammates need to get from the venue door to the taxi on the far side of the car park, and there is exactly ONE umbrella, big enough for two. Nobody is willing to walk without it, so somebody has to carry it back each time.\n\nTheir walking times across the car park: Dash takes 1 minute, Skip takes 2, Amble takes 5, and Dawdle (carrying the leftover biryani) takes 10. Two people sharing the umbrella move at the slower one's pace.\n\nThe taxi leaves in 17 minutes. 🚕",
+      "warmup": {
+        "q": "Dash offers to escort the other three across one at a time, running the umbrella back after each trip. How long does that take?",
+        "a": "19 minutes. Crossings of 2, 5 and 10 minutes, plus two 1-minute runs back. The taxi is gone."
+      },
+      "main": {
+        "q": "Find the plan that gets all four to the taxi in exactly 17 minutes.",
+        "a": "Dash and Skip cross (2). Dash runs back (1). Amble and Dawdle cross together (10). Skip walks back (2). Dash and Skip cross again (2). Total: 17. The trick is sending the two slowest together, so the 5 hides inside the 10."
+      },
+      "wildcard": {
+        "q": "Be honest: what would you actually have done?",
+        "a": "House pick: everyone runs, and the biryani gets the umbrella."
+      }
     },
     {
-      "id": "socks-dark",
-      "prompt": "A drawer holds 10 black socks and 10 blue socks, mixed up. The room is dark and you cannot tell the colours apart.\n\nHow many socks must you take out to be sure you have a matching pair?",
-      "answer": "Three. The first two might not match, but the third has to match one of them."
+      "id": "impossible-birthday",
+      "emoji": "🎂",
+      "title": "The Impossible Birthday",
+      "story": "At a party, Professor Fig makes an announcement: \"The day before yesterday I was 25 years old. NEXT YEAR I will turn 28.\"\n\nEveryone laughs. Then someone checks the maths, and the professor is telling the truth. 🤯",
+      "warmup": {
+        "q": "Quick one first. Some months have 30 days and some have 31. How many months have 28 days?",
+        "a": "All twelve! Every month has at least 28 days."
+      },
+      "main": {
+        "q": "On what date is the party, and when is Professor Fig's birthday?",
+        "a": "The party is on 1 January and the birthday is 31 December. The day before yesterday (30 December) the professor was 25. Yesterday they turned 26. This year they turn 27, and NEXT year 28."
+      },
+      "wildcard": {
+        "q": "If you could repeat one age for a whole extra year, which would you pick?",
+        "a": "House pick: whichever age had the longest school holidays."
+      }
     },
     {
-      "id": "two-coins",
-      "prompt": "Two coins add up to ₹30. One of them is not a ₹10 coin.\n\nWhat are the two coins?",
-      "answer": "A ₹20 and a ₹10. Only one of them is not a ₹10 coin. The other one is."
+      "id": "escape-room-switches",
+      "emoji": "💡",
+      "title": "The Escape Room Switches",
+      "story": "You are in an escape room. On the wall outside a locked, windowless cupboard are three switches. Exactly one of them controls an old-fashioned light bulb inside the cupboard (the kind that gets hot). All three switches start OFF.\n\nYou can flip the switches as much as you like, but you may open the cupboard door only ONCE, and after you open it you cannot touch the switches again. 🔒",
+      "warmup": {
+        "q": "Imagine there were only TWO switches. How do you find the right one with a single look inside?",
+        "a": "Flip one switch on and open the door. Bulb on: that's the one. Bulb off: it's the other."
+      },
+      "main": {
+        "q": "Now do it with all THREE switches, and still only one look.",
+        "a": "Turn switch 1 on and wait a few minutes. Turn it off, turn switch 2 on, and open the door straight away. Bulb on: switch 2. Bulb off but warm: switch 1. Bulb off and cold: switch 3. You have more senses than eyes!"
+      },
+      "wildcard": {
+        "q": "Every home has one switch that does nothing anyone can identify. What do you secretly believe yours controls?",
+        "a": "House pick: the neighbour's garage door. Sorry, neighbour."
+      }
     },
     {
-      "id": "triplets",
-      "prompt": "Two children are born to the same mother, on the same day, in the same year, but they are not twins.\n\nHow?",
-      "answer": "They are two of a set of triplets."
+      "id": "missing-coin",
+      "emoji": "💰",
+      "title": "The Missing Gold Coin",
+      "story": "Three travellers share a room at the Sleepy Dragon Inn. The room costs 30 gold coins, so they pay 10 each. Later the innkeeper realises the room is only 25 and sends the bellhop upstairs with 5 coins. The bellhop can't split 5 coins three ways, so the bellhop pockets 2 and hands each traveller 1 coin back.\n\nNow each traveller has paid 9 coins. 3 x 9 = 27. The bellhop has 2. 27 + 2 = 29.\n\nThey started with 30. WHERE IS THE MISSING COIN? 😱",
+      "warmup": {
+        "q": "Ignore the scary sum for a moment. Where are all 30 coins right now?",
+        "a": "25 with the innkeeper, 2 in the bellhop's pocket and 3 back with the travellers. 25 + 2 + 3 = 30. Nothing is missing."
+      },
+      "main": {
+        "q": "So what exactly is wrong with \"27 + 2 = 29\"?",
+        "a": "The 27 the travellers paid ALREADY includes the bellhop's 2 (25 for the room plus 2 in the pocket). Adding the 2 again counts it twice. The honest sum is 27 paid + 3 returned = 30. The story tricks you into adding a number that should be subtracted."
+      },
+      "wildcard": {
+        "q": "The bellhop: criminal mastermind or just underpaid? Make your case.",
+        "a": "House pick: underpaid. Give the bellhop a raise and a calculator."
+      }
     },
     {
-      "id": "digit-one",
-      "prompt": "Write out every number from 1 to 100.\n\nHow many times does the digit 1 appear?",
-      "answer": "21. Ten in the units place, ten more across 10 to 19, and one in 100."
+      "id": "synchronised-chai",
+      "emoji": "☕",
+      "title": "Operation Synchronised Chai",
+      "story": "A fully remote team wants one moment every day when all three of its cities raise a cup at the same time: Bengaluru, London and San Francisco. 🌍\n\nThe rule: nobody should have to do it before 7 AM or after 11 PM their own local time.\n\nUse these clock differences: Bengaluru is 5 and a half hours AHEAD of London. San Francisco is 8 hours BEHIND London.",
+      "warmup": {
+        "q": "When it is 2 PM in Bengaluru, what time is it in London and in San Francisco?",
+        "a": "8:30 AM in London and 12:30 AM (just past midnight) in San Francisco."
+      },
+      "main": {
+        "q": "How long is the daily window that works for all three cities, and when is it in Bengaluru time?",
+        "a": "Just two and a half hours: 8:30 PM to 11 PM in Bengaluru. That is 3 PM to 5:30 PM in London and 7 AM to 9:30 AM in San Francisco. San Francisco waking up opens the window, and Bengaluru's bedtime closes it."
+      },
+      "wildcard": {
+        "q": "What is the most ridiculous time you have ever joined a call, and was it worth it?",
+        "a": "House pick: any call you took while secretly still in bed."
+      }
     },
     {
-      "id": "burning-ropes",
-      "prompt": "You have two ropes and a lighter. Each rope takes exactly one hour to burn end to end, but they burn unevenly, so half a rope is not half an hour.\n\nHow do you measure exactly 45 minutes?",
-      "answer": "Light both ends of the first rope and one end of the second at the same time. The first burns out after 30 minutes. Light the second rope's other end now, and it burns out 15 minutes later, for 45 in total."
+      "id": "two-guards",
+      "emoji": "🚪",
+      "title": "Two Doors, Two Guards",
+      "story": "You reach the end of the dungeon. Two doors. One leads to the treasure 💎, the other to a room full of very enthusiastic geese. Each door has a guard. One guard ALWAYS tells the truth and the other ALWAYS lies, but you have no idea which is which. The guards know everything, including each other's habits.\n\nYou may ask ONE question to ONE guard.",
+      "warmup": {
+        "q": "Suppose you ask a guard: \"Are you the liar?\" What does each guard answer?",
+        "a": "Both say \"No\". The truth-teller says it honestly and the liar says it dishonestly. A wasted question!"
+      },
+      "main": {
+        "q": "What single question gets you to the treasure for certain?",
+        "a": "Ask either guard: \"Which door would the OTHER guard say leads to the treasure?\" Then take the opposite door. Whoever you ask, the answer has passed through exactly one lie, so it always points at the geese."
+      },
+      "wildcard": {
+        "q": "You survive and get one bonus question, just for fun. What do you ask the guards?",
+        "a": "House pick: \"Do the geese get paid?\""
+      }
     },
     {
-      "id": "seventh-floor",
-      "prompt": "A man lives on the 10th floor. Every morning he takes the lift all the way down. Coming home he rides to the 7th floor and walks the rest, except when it is raining, when he rides all the way up.\n\nWhy?",
-      "answer": "He is short and can only reach the button for the 7th floor. On rainy days he has an umbrella to press the higher one."
+      "id": "power-cut-socks",
+      "emoji": "🧦",
+      "title": "The Power Cut Packing Panic",
+      "story": "It is 4 AM, your flight to the team offsite leaves soon, and the power is out. Your drawer holds 10 black socks and 10 blue socks, all loose and all mixed up. You can't see a thing. 🔦",
+      "warmup": {
+        "q": "How many socks must you grab to be SURE you have a matching pair?",
+        "a": "Three. Two might be one of each colour, but the third has to match one of them."
+      },
+      "main": {
+        "q": "You change your mind: you want to be sure of at least one pair of EACH colour. Now how many do you need to grab?",
+        "a": "Twelve. Bad luck could hand you all 10 socks of one colour first. Only then do the next 2 guarantee a pair of the other colour."
+      },
+      "wildcard": {
+        "q": "What is the one thing you ALWAYS forget to pack?",
+        "a": "House pick: the charger. It is always the charger."
+      }
     },
     {
-      "id": "handshakes",
-      "prompt": "Eight people meet, and each one shakes hands exactly once with every other person.\n\nHow many handshakes happen?",
-      "answer": "28. Each of the 8 shakes 7 hands, and every handshake is counted twice, so 8 times 7 divided by 2."
+      "id": "ring-cupcake",
+      "emoji": "🧁",
+      "title": "The Ring in the Cupcake",
+      "story": "A baker has made nine identical-looking cupcakes for a surprise proposal, and one of them has a ring hidden inside 💍, which makes it slightly heavier than the rest. Disaster: the tray got shuffled. All the baker has is an old-fashioned balance scale, the kind with two pans that tips toward the heavier side.\n\nNo poking, no squishing, no biting.",
+      "warmup": {
+        "q": "With just THREE cupcakes (one of them heavier), how do you find it using the scale only once?",
+        "a": "Put one cupcake on each pan. If a side drops, that's the one. If they balance, it's the cupcake you left out."
+      },
+      "main": {
+        "q": "Find the ring cupcake among all NINE using the scale only TWICE.",
+        "a": "Split them into three groups of three. Weigh group A against group B. The heavy side has the ring, and if they balance it's in group C. Now you have three cupcakes and one weighing left, which is exactly the warm-up."
+      },
+      "wildcard": {
+        "q": "What would you most like to find hidden inside a cupcake?",
+        "a": "House pick: a second, smaller cupcake."
+      }
     },
     {
-      "id": "stamp",
-      "prompt": "What travels all the way around the world while staying in one corner?",
-      "answer": "A postage stamp."
+      "id": "kid-in-the-lift",
+      "emoji": "🏢",
+      "title": "The Kid on the 20th Floor",
+      "story": "Ten-year-old Pip lives on the 20th floor of a tower block. Every morning Pip takes the lift all the way down to the ground floor and walks to school. Every afternoon Pip gets into the lift alone, rides up only as far as the 12th floor, and climbs the stairs the rest of the way.\n\nBut on rainy days, or whenever a neighbour happens to be in the lift, Pip rides all the way up to the 20th. 🤔",
+      "warmup": {
+        "q": "Is Pip taking the stairs for the exercise? Which detail in the story says otherwise?",
+        "a": "No. Someone doing it for fitness wouldn't skip it only on rainy days and only when a neighbour is around. Something is STOPPING Pip."
+      },
+      "main": {
+        "q": "So why does Pip get out at the 12th floor?",
+        "a": "Pip is too short to reach the button for the 20th floor. The 12th is the highest one within reach. On rainy days Pip pokes the button with an umbrella ☔, and when a neighbour is there, they press it."
+      },
+      "wildcard": {
+        "q": "You can add one feature to every lift in the world. What is it?",
+        "a": "House pick: a \"close doors\" button that actually does something."
+      }
     },
     {
-      "id": "photo-son",
-      "prompt": "A man looks at a photograph and says: brothers and sisters I have none, but that man's father is my father's son.\n\nWho is in the photograph?",
-      "answer": "His son. My father's son is the speaker himself, so the man in the photo has the speaker as his father."
+      "id": "game-show-goat",
+      "emoji": "🐐",
+      "title": "The Game Show Goat",
+      "story": "You are on a game show. Three closed doors. Behind one is a dream holiday 🏝️. Behind the other two are goats. You pick door 1.\n\nThe host, who KNOWS what is behind every door, opens door 3 to reveal a goat. (The host always opens a goat door that you didn't pick.) Then comes the offer: \"Do you want to stick with door 1, or switch to door 2?\"",
+      "warmup": {
+        "q": "Before the host opens anything, what is the chance your first pick is the holiday?",
+        "a": "1 in 3."
+      },
+      "main": {
+        "q": "Stick or switch? Does it even matter?",
+        "a": "SWITCH! It wins 2 times out of 3. Your first pick is right only 1 time in 3, and the host opening a goat door doesn't change that. The other 2 times, the host has been forced to leave the holiday behind the only other closed door. Still not convinced? Imagine 100 doors: you pick one, and the host opens 98 goats. Would you really stick?"
+      },
+      "wildcard": {
+        "q": "Honestly though: you win the goat. What do you name it?",
+        "a": "House pick: Door Number Two."
+      }
     },
     {
-      "id": "second-place",
-      "prompt": "You are running a race and you overtake the person in second place.\n\nWhat position are you in?",
-      "answer": "Second. You took their place, not the leader's."
+      "id": "doughnut-duel",
+      "emoji": "🍩",
+      "title": "The Last Doughnut Duel",
+      "story": "Two teammates face a box of 21 doughnuts. They take turns. On your turn you must eat 1, 2 or 3 doughnuts. Whoever eats the LAST doughnut wins eternal bragging rights. 🏆\n\nYou go first.",
+      "warmup": {
+        "q": "Fast-forward: there are 4 doughnuts left and it is YOUR turn. Can you win?",
+        "a": "No. Take 1, 2 or 3 and your rival happily finishes the rest. Being handed exactly 4 is a trap."
+      },
+      "main": {
+        "q": "Back to 21 doughnuts with you going first. How many do you take, and how do you guarantee the win?",
+        "a": "Take 1, leaving 20. After that, whatever your rival eats, you eat enough to make the two turns add up to 4 (they take 1, you take 3, and so on). They always face a multiple of 4: 20, 16, 12, 8, 4. You get the last doughnut."
+      },
+      "wildcard": {
+        "q": "Best doughnut filling or topping. This is a serious question.",
+        "a": "House pick: plain glazed. Fight us."
+      }
     },
     {
-      "id": "sheep",
-      "prompt": "A farmer has 17 sheep. All but 9 run away.\n\nHow many does he have left?",
-      "answer": "Nine. All but nine ran away, so nine stayed."
+      "id": "wobbly-canoe",
+      "emoji": "🛶",
+      "title": "The Wobbly Canoe",
+      "story": "A family on a camping trip reaches a river: two adults and two kids. There is one small canoe, and it can carry EITHER one adult OR two kids. (One kid alone is fine too.) Everyone can paddle. There is no bridge, no rope, and nobody is swimming. 🏕️",
+      "warmup": {
+        "q": "Start small: just ONE adult and the two kids. What is the fewest crossings to get all three over?",
+        "a": "5. Both kids cross, one kid paddles back, the adult crosses alone, the other kid paddles back, both kids cross."
+      },
+      "main": {
+        "q": "Now the full family: TWO adults and two kids. Fewest crossings?",
+        "a": "9. Each adult costs four crossings: kids over, one kid back, adult over, other kid back. Do that twice (8 crossings), then the kids make the final trip together. The kids are the ferry service."
+      },
+      "wildcard": {
+        "q": "What do the kids charge the adults for this service?",
+        "a": "House pick: unlimited screen time until the end of the holiday."
+      }
     },
     {
-      "id": "clock-strikes",
-      "prompt": "A clock takes 5 seconds to strike 6 o'clock.\n\nHow long does it take to strike 12?",
-      "answer": "11 seconds. What you time is the gaps, not the strikes. Six strikes have 5 gaps, so each gap is 1 second, and 12 strikes have 11 gaps."
+      "id": "sticky-keyboard",
+      "emoji": "⌨️",
+      "title": "The Case of the Sticky Keyboard",
+      "story": "During the Monday all-hands, someone knocked a drink over their keyboard and went suspiciously quiet. The stain was COFFEE. ☕\n\nThree teammates were on the call: Juno, Kit and Remy. One lives in Mumbai, one in London and one in Austin, and each drinks something different: chai, coffee or a smoothie.\n\nThe clues:\n1. Kit lives in Austin.\n2. The Londoner drinks chai.\n3. Remy can't stand chai.\n4. Remy has never tried coffee.",
+      "warmup": {
+        "q": "Where does Remy live?",
+        "a": "Mumbai. Kit has Austin, and the Londoner drinks chai, which Remy can't stand. Only Mumbai is left."
+      },
+      "main": {
+        "q": "Who spilled the coffee, and where were they sitting?",
+        "a": "Kit, in Austin! Remy drinks neither chai nor coffee, so Remy is on the smoothie. Juno is the Londoner with the chai. That leaves the coffee, and the sticky keyboard, with Kit."
+      },
+      "wildcard": {
+        "q": "What is your go-to drink on calls, and what does it say about you?",
+        "a": "House pick: a third coffee says \"I am fine\" in a voice that is not fine."
+      }
     },
     {
-      "id": "divide-by-half",
-      "prompt": "Divide 30 by half, then add 10.\n\nWhat do you get?",
-      "answer": "70. Dividing by half means multiplying by two, so 30 becomes 60."
+      "id": "snail-escape",
+      "emoji": "🐌",
+      "title": "Sheldon's Great Escape",
+      "story": "Sheldon the snail has fallen to the bottom of a well that is 10 metres deep. Every day he heroically climbs 3 metres. Every night, while he sleeps, he slides back down 2 metres.\n\nSheldon never gives up. 💪",
+      "warmup": {
+        "q": "How high is Sheldon after his first full day AND night?",
+        "a": "1 metre. Up 3, down 2."
+      },
+      "main": {
+        "q": "On which day does Sheldon reach the top of the well?",
+        "a": "Day 8, not day 10! After 7 full days and nights he is at 7 metres. On day 8 he climbs 3 more, reaches the top at 10 metres, and is out before the night-time slide can happen."
+      },
+      "wildcard": {
+        "q": "Sheldon gives a speech at the top. What is the opening line?",
+        "a": "House pick: \"They said I was slow. They were right. And yet.\""
+      }
     },
     {
-      "id": "shirt-discount",
-      "prompt": "A shop sells a shirt for ₹1200 after a 20% discount.\n\nWhat was the original price?",
-      "answer": "₹1500. The discount comes off the original, not the sale price. Taking 20% off 1500 leaves 1200."
+      "id": "baker-no-clock",
+      "emoji": "🔥",
+      "title": "The Baker With No Clock",
+      "story": "A baker's legendary bread must bake for EXACTLY 45 minutes, and every clock in the village is broken. All the baker has is a lighter and two strings. Each string takes exactly 60 minutes to burn from one end to the other, but they burn unevenly: half a string is NOT necessarily half an hour.\n\nNo rulers, no folding tricks. 🥖",
+      "warmup": {
+        "q": "Using just one string, how can the baker measure exactly 30 minutes?",
+        "a": "Light it at BOTH ends at once. The two flames eat through 60 minutes of string between them, so they meet after exactly 30, however unevenly it burns."
+      },
+      "main": {
+        "q": "Now measure exactly 45 minutes with the two strings.",
+        "a": "Light string A at both ends and string B at one end, all at the same moment. When A burns out, 30 minutes have passed and B has 30 minutes left. Immediately light B's other end and it finishes in 15. 30 + 15 = 45. Bread saved!"
+      },
+      "wildcard": {
+        "q": "What is the one thing you make that people actually request?",
+        "a": "House pick: toast counts."
+      }
     },
     {
-      "id": "missing-ten",
-      "prompt": "Three friends pay ₹300 for a hotel room, ₹100 each. The manager realises the room is only ₹250 and sends ₹50 back with a bellboy, who keeps ₹20 and returns ₹10 to each friend.\n\nSo each friend paid ₹90, which is ₹270, and the bellboy has ₹20, which makes ₹290. Where did the missing ₹10 go?",
-      "answer": "Nowhere. The ₹270 already contains the bellboy's ₹20, so adding it again counts it twice. The honest sum is ₹250 for the room, ₹20 kept, and ₹30 returned, which is ₹300."
+      "id": "magician-cups",
+      "emoji": "🎩",
+      "title": "The Street Magician's Bet",
+      "story": "A street magician puts three cups in a row and explains the rules: on each move you must flip over exactly TWO cups (any two). You win when all three cups are the right way up.\n\nRound 1 setup: upside down, right way up, upside down. 🙃🙂🙃\n\nYou win easily. \"Double or nothing!\" says the magician, and resets the cups for Round 2: right way up, upside down, right way up. 🙂🙃🙂\n\nThe bet is a coffee.",
+      "warmup": {
+        "q": "Round 1: how do you win in a single move?",
+        "a": "Flip the two outer cups."
+      },
+      "main": {
+        "q": "Round 2: should you take the bet? Can you EVER win from that setup?",
+        "a": "Walk away, it's impossible! Round 2 starts with ONE cup upside down. Every move flips two cups, so the number of upside-down cups changes by 2 or not at all: 1 can become 3, or stay 1, but it can never reach 0. The magician changed the setup while you were celebrating."
+      },
+      "wildcard": {
+        "q": "What is the best party trick you can actually do?",
+        "a": "House pick: remembering everyone's name. Rarer than magic."
+      }
     },
     {
-      "id": "piano-keys",
-      "prompt": "What has plenty of keys but cannot open a single lock?",
-      "answer": "A piano."
+      "id": "handshake-count",
+      "emoji": "🤝",
+      "title": "The Handshake Count",
+      "story": "A fully remote team meets in person for the very first time. It is beautifully awkward. Everybody shakes hands with everybody else exactly once. No hugs, no fist bumps, no skipping anyone.",
+      "warmup": {
+        "q": "If only 4 people had turned up, how many handshakes would there be?",
+        "a": "6. Each of the 4 shakes 3 hands, which makes 12, but that counts every handshake twice."
+      },
+      "main": {
+        "q": "Someone with too much free time counted exactly 66 handshakes. How many people came to the meetup?",
+        "a": "12. Each of the 12 people shakes 11 hands: 12 x 11 = 132, and halving it (every handshake has two people in it) gives 66."
+      },
+      "wildcard": {
+        "q": "Meeting a teammate in person for the first time: handshake, hug, fist bump or panicked wave?",
+        "a": "House pick: the panicked wave, from one metre away."
+      }
     },
     {
-      "id": "towel",
-      "prompt": "What gets wetter the more it dries?",
-      "answer": "A towel."
+      "id": "hat-queue",
+      "emoji": "👒",
+      "title": "The Hat Queue",
+      "story": "Three friends, Ziggy, Bo and Pax, stand in a queue, all facing forward. Ziggy is at the back and can see both hats in front. Bo is in the middle and can see only Pax's hat. Pax is at the front and sees no hats at all. Nobody can see their own.\n\nThe hats were pulled from a bag that everyone knows held 3 RED hats and 2 BLUE hats.\n\nZiggy says: \"I don't know what colour my hat is.\"\nBo says: \"Hmm. I don't know mine either.\"\nPax, staring at a blank wall, says: \"I know mine!\" 🤯",
+      "warmup": {
+        "q": "What would Ziggy have said if BOTH hats in front had been blue?",
+        "a": "\"Mine is red!\" There are only 2 blue hats, so a third blue one is impossible."
+      },
+      "main": {
+        "q": "What colour is Pax's hat, and how can Pax possibly know?",
+        "a": "Red. Ziggy not knowing means Bo and Pax are not both wearing blue. Bo heard that. If Pax's hat were blue, Bo would know their own had to be red. But Bo doesn't know, so Pax's hat can't be blue. Pax works all of this out from the front of the queue without seeing a single hat."
+      },
+      "wildcard": {
+        "q": "Design the worst possible hat to wear on a video call.",
+        "a": "House pick: one with a small working disco ball."
+      }
     },
     {
-      "id": "ton",
-      "prompt": "Forwards I am heavy. Backwards I am not.\n\nWhat am I?",
-      "answer": "The word ton. Reversed it spells not."
+      "id": "overexcited-dog",
+      "emoji": "🐕",
+      "title": "The Overexcited Dog",
+      "story": "Two friends live 10 km apart and set off walking toward each other at the same moment, each at 5 km per hour. One of them has a dog called Turbo. Turbo is THRILLED. Turbo sprints ahead at 15 km per hour to the other friend, instantly turns around, sprints back, turns around again, and keeps bouncing between them until the two friends meet. 🐾",
+      "warmup": {
+        "q": "How long until the two friends meet?",
+        "a": "One hour. Together they close the gap at 10 km per hour, and the gap is 10 km."
+      },
+      "main": {
+        "q": "How far does Turbo run in total?",
+        "a": "15 km. Forget adding up all the zigzags! Turbo runs at 15 km per hour for exactly one hour. That's it."
+      },
+      "wildcard": {
+        "q": "Turbo is a great name. What is the best pet name you have ever heard?",
+        "a": "House pick: a cat called Meeting, so you can always be \"stuck in a Meeting\"."
+      }
     },
     {
-      "id": "fishing-three",
-      "prompt": "Two fathers and two sons go fishing. Each of them catches exactly one fish, and yet they bring home only three fish. None of the fish got away.\n\nHow?",
-      "answer": "There were only three people: a grandfather, his son, and his grandson. The middle one is both a father and a son."
+      "id": "genie-jugs",
+      "emoji": "🧞",
+      "title": "The Genie's Measuring Test",
+      "story": "You have freed a genie, and of course there's a catch. Before granting your wish, the genie demands EXACTLY 4 litres of water. 💧\n\nYou have a tap, a 5-litre jug and a 3-litre jug. Neither jug has any markings, so no guessing at \"about half\". You can fill, pour and empty as often as you like.",
+      "warmup": {
+        "q": "First prove yourself: how do you measure exactly 2 litres?",
+        "a": "Fill the 5-litre jug and pour from it into the 3-litre jug until that one is full. What stays behind in the big jug is exactly 2 litres."
+      },
+      "main": {
+        "q": "Now get exactly 4 litres.",
+        "a": "Carry on from the warm-up. Empty the 3-litre jug and pour the 2 litres into it. Refill the 5-litre jug, then top up the small jug from it. The small jug only has room for 1 more litre, so the big jug is left with exactly 4. (There is a second route too, if you found it: start by filling the 3-litre jug twice.)"
+      },
+      "wildcard": {
+        "q": "The genie grants one wish, but it has to be completely trivial. What do you wish for?",
+        "a": "House pick: headphone cables that never tangle."
+      }
     },
     {
-      "id": "four-t-days",
-      "prompt": "Name four days of the week that start with the letter T.",
-      "answer": "Tuesday, Thursday, today and tomorrow."
+      "id": "two-minute-mysteries",
+      "emoji": "🔎",
+      "title": "Inspector Chai's Two-Minute Mysteries",
+      "story": "Inspector Chai keeps a drawer of tiny cases that look baffling for about two minutes. Here are two of them. No crime was committed in either one. 🕵️",
+      "warmup": {
+        "q": "A woman pushes her car up to a hotel and instantly knows she is bankrupt. Why?",
+        "a": "She is playing Monopoly. Her little car just landed on someone's hotel."
+      },
+      "main": {
+        "q": "In the middle of a garden lie a carrot, a scarf and a few lumps of coal. Nobody dropped them and nobody put them there today. How did they get there?",
+        "a": "They used to be a snowman. ☃️ The sun did the rest."
+      },
+      "wildcard": {
+        "q": "Your turn! Write your own two-line mystery for the team to crack.",
+        "a": "House pick: whichever one is still unsolved in this thread."
+      }
     },
     {
-      "id": "five-machines",
-      "prompt": "It takes 5 machines 5 minutes to make 5 widgets.\n\nHow long does it take 100 machines to make 100 widgets?",
-      "answer": "5 minutes. Each machine makes one widget in 5 minutes, however many machines you line up."
+      "id": "haunted-clock",
+      "emoji": "🕰️",
+      "title": "The Haunted Clock",
+      "story": "The grandfather clock in Creaky Manor keeps perfect time, and the resident ghost 👻 has one hobby: asking visitors about the angle between the hour hand and the minute hand. Get it wrong and the ghost sighs VERY loudly.",
+      "warmup": {
+        "q": "At exactly 3:00, what is the angle between the two hands?",
+        "a": "90 degrees. A perfect quarter turn."
+      },
+      "main": {
+        "q": "At exactly 3:15, what is the angle between the two hands?",
+        "a": "7.5 degrees, not zero! The minute hand points straight at the 3, but the hour hand has moved on. In 15 minutes it has crept a quarter of the way from the 3 toward the 4. The gap between two numbers is 30 degrees, and a quarter of that is 7.5."
+      },
+      "wildcard": {
+        "q": "You can freeze the clock at one time of day forever. Which time?",
+        "a": "House pick: 4:55 PM on a Friday."
+      }
     },
     {
-      "id": "jugs",
-      "prompt": "You have a 3 litre jug, a 5 litre jug, and a running tap. Neither jug has any markings.\n\nHow do you measure out exactly 4 litres?",
-      "answer": "Fill the 5 and pour it into the 3, leaving 2 litres behind. Empty the 3 and tip those 2 litres into it. Fill the 5 again and top up the 3, which only takes 1 more litre, leaving exactly 4 in the big jug."
+      "id": "family-portrait",
+      "emoji": "🖼️",
+      "title": "The Family Portrait",
+      "story": "At a family reunion, Uncle Quill stands in front of a portrait and announces to nobody in particular: \"Brothers and sisters I have none. But this man's father is my father's son.\"\n\nThen he wanders off to find cake, leaving everyone staring at the painting. 🍰",
+      "warmup": {
+        "q": "Easy one first. Mary's father has five daughters: Nana, Nene, Nini, Nono and...?",
+        "a": "Mary! (Not Nunu.)"
+      },
+      "main": {
+        "q": "Who is the man in the portrait?",
+        "a": "Uncle Quill's son. Quill has no brothers, so \"my father's son\" can only be Quill himself. Swap that in and the riddle becomes: \"this man's father is ME.\""
+      },
+      "wildcard": {
+        "q": "Which relative of yours would absolutely say something like this at a party?",
+        "a": "House pick: every family has an Uncle Quill. If you can't spot yours, it might be you."
+      }
     },
     {
-      "id": "birthdays",
-      "prompt": "How many birthdays does the average person have?",
-      "answer": "One. You are born once. Everything after that is an anniversary."
+      "id": "hotel-hundred-doors",
+      "emoji": "🏨",
+      "title": "The Hotel of 100 Doors",
+      "story": "A hotel corridor has 100 doors, numbered 1 to 100, all CLOSED. Overnight, 100 mischievous ghosts float down the corridor one after another. 👻\n\nGhost 1 flips every door (opens it if closed, closes it if open). Ghost 2 flips every 2nd door (2, 4, 6...). Ghost 3 flips every 3rd door (3, 6, 9...). And so on, until Ghost 100 flips just door 100.",
+      "warmup": {
+        "q": "After all 100 ghosts have passed, is door 1 open or closed? What about door 2?",
+        "a": "Door 1 is open: only Ghost 1 ever touches it. Door 2 is closed: Ghost 1 opens it and Ghost 2 shuts it again."
+      },
+      "main": {
+        "q": "In the morning, how many doors are open, and which ones?",
+        "a": "10 doors: 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100. A door gets flipped once for every number that divides it. Those usually come in pairs (for 12: 1 and 12, 2 and 6, 3 and 4), which cancel out and leave the door closed. Only the square numbers have a divisor with no partner (for 16, it's 4), so only they end up open."
+      },
+      "wildcard": {
+        "q": "You are Ghost 101 with one harmless prank to play on the hotel. What is it?",
+        "a": "House pick: swap the salt and the sugar at breakfast, then feel terrible about it."
+      }
     },
     {
-      "id": "photographer",
-      "prompt": "A woman shoots her husband, then holds him under water for five minutes, then hangs him. Ten minutes later the two of them go out for dinner together.\n\nHow?",
-      "answer": "She is a photographer. She shot a photo of him, developed it, and hung it up to dry."
+      "id": "fix-it-friday",
+      "emoji": "🛠️",
+      "title": "Fix-It Friday",
+      "story": "Two sticky situations. No special equipment, no calling for help, no superpowers. Any idea that would genuinely work counts, so get creative. 🧠",
+      "warmup": {
+        "q": "A ping-pong ball has dropped to the bottom of a narrow metal pipe that is cemented upright into the ground. The pipe is deeper than your arm is long and barely wider than the ball. How do you get it out?",
+        "a": "Pour water into the pipe. The ball floats to the top. 🏓"
+      },
+      "main": {
+        "q": "A lorry has wedged itself under a low bridge. It is stuck by about two centimetres and can't move forward or back. Traffic is piling up. A passing child solves it in one sentence. What did the child say?",
+        "a": "\"Let some air out of the tyres.\" The lorry sinks a few centimetres and drives out."
+      },
+      "wildcard": {
+        "q": "What is the most gloriously low-tech fix you have ever pulled off?",
+        "a": "House pick: turning it off and on again. Undefeated."
+      }
     },
     {
-      "id": "months-28",
-      "prompt": "Some months have 31 days and some have 30.\n\nHow many have 28?",
-      "answer": "All twelve. Every month has at least 28 days."
+      "id": "three-daughters",
+      "emoji": "🎹",
+      "title": "The Neighbour's Three Daughters",
+      "story": "You move into a new street and ask your neighbour how old her three daughters are. She likes puzzles a bit too much.\n\n\"Multiply their ages together and you get 36,\" she says. \"Add their ages together and you get the number on my front door.\"\n\nYou look at her door number, think hard, and say: \"That's still not enough information!\"\n\n\"Quite right,\" she smiles. \"My ELDEST daughter plays the piano.\"\n\nAnd now you know all three ages. 🌶️ (Spicy one this week. All ages are whole numbers.)",
+      "warmup": {
+        "q": "How many different sets of three ages multiply to 36? List them.",
+        "a": "Eight: 1-1-36, 1-2-18, 1-3-12, 1-4-9, 1-6-6, 2-2-9, 2-3-6 and 3-3-4."
+      },
+      "main": {
+        "q": "How old are the three daughters?",
+        "a": "9, 2 and 2. Add up each set from the warm-up and you get 38, 21, 16, 14, 13, 13, 11 and 10. You could see the door number and STILL couldn't tell, so the sum must be the one that appears twice: 13. That leaves 1-6-6 or 2-2-9. \"My eldest\" means there is one single oldest child, which rules out 1-6-6 with its two eldest."
+      },
+      "wildcard": {
+        "q": "What is the most unhelpful answer you have ever been given to a simple question?",
+        "a": "House pick: \"It depends.\""
+      }
     },
     {
-      "id": "look-and-say",
-      "prompt": "What comes next in this sequence?\n\n1, 11, 21, 1211, 111221",
-      "answer": "312211. Each line describes the one above it out loud. 111221 reads as three 1s, two 2s, one 1."
-    },
-    {
-      "id": "monopoly",
-      "prompt": "A man pushes his car up to a hotel, and the moment he arrives he knows he is bankrupt.\n\nWhy?",
-      "answer": "He is playing Monopoly."
-    },
-    {
-      "id": "six-apples",
-      "prompt": "There are six apples in a bowl and you take away four.\n\nHow many do you have?",
-      "answer": "Four. The ones you took are the ones you have."
-    },
-    {
-      "id": "three-switches",
-      "prompt": "Three switches at the bottom of a staircase control a single bulb at the top. Only one of them works it. You cannot see the bulb from below, and you may climb the stairs only once.\n\nHow do you work out which switch it is?",
-      "answer": "Turn on the first switch, leave it for a few minutes, then switch it off and turn on the second. Go up. If the bulb is lit it is the second switch. If it is off but warm it is the first. If it is off and cold it is the third."
-    },
-    {
-      "id": "sponge",
-      "prompt": "What is full of holes and still holds water?",
-      "answer": "A sponge."
-    },
-    {
-      "id": "survivors",
-      "prompt": "A plane crashes exactly on the border between India and Nepal.\n\nWhere do they bury the survivors?",
-      "answer": "Nowhere. Survivors are the ones who lived."
-    },
-    {
-      "id": "boat-married",
-      "prompt": "You see a boat filled with people, but there is not a single person on board.\n\nHow?",
-      "answer": "Everyone on board is married."
-    },
-    {
-      "id": "clock-hands",
-      "prompt": "In 24 hours, how many times do the hour hand and the minute hand of a clock overlap?",
-      "answer": "22. They overlap 11 times in each 12 hour cycle, not 12, because the minute hand has to catch up a little further each time."
-    },
-    {
-      "id": "cheap-hour",
-      "prompt": "A train leaves at noon and arrives at 2pm. The clock on the wall at the station is 20 minutes fast, and the clock on the train is 10 minutes slow.\n\nHow long was the journey by the station clock alone?",
-      "answer": "Two hours. A clock that is consistently fast is still measuring the gap between two moments correctly."
-    },
-    {
-      "id": "envelope-stamps",
-      "prompt": "A bookshop sells a paperback for ₹250. During a sale it takes 10% off, and the next week it takes another 10% off the new price.\n\nIs that the same as 20% off the original?",
-      "answer": "No. The second 10% comes off ₹225, not ₹250, so you pay ₹202.50 instead of ₹200. Stacked discounts are always worth slightly less than they look."
-    },
-    {
-      "id": "egg-dozen",
-      "prompt": "If a hen and a half lays an egg and a half in a day and a half, how many eggs does one hen lay in three days?",
-      "answer": "Two. One hen lays one egg in a day and a half, so in three days she lays two."
+      "id": "blindfolded-pirate",
+      "emoji": "🏴‍☠️",
+      "title": "The Blindfolded Pirate",
+      "story": "To join Captain Olu's crew you must pass one test. On a table are 100 coins. Exactly 10 are heads up and 90 are tails up. You are blindfolded and wearing thick gloves, so you can't see or feel which way up any coin is. You CAN move coins around and flip over any coins you like.\n\nYour task: split the coins into two piles that contain the SAME number of heads. The piles don't need to be the same size. 🌶️🌶️ (Extra spicy this week.)",
+      "warmup": {
+        "q": "Suppose you slide any 10 coins to one side, and 3 of them happen to be heads. How many heads are in the other pile of 90?",
+        "a": "7. There are 10 heads in total and 3 of them are in your pile."
+      },
+      "main": {
+        "q": "How do you guarantee both piles have the same number of heads, without ever knowing which coins are which?",
+        "a": "Slide ANY 10 coins to one side and flip all 10 of them over. Done! If your 10 had 3 heads (so the big pile has 7), flipping turns them into 3 tails and 7 heads. 7 and 7. It works every time: if your pile has some number of heads, the big pile has 10 minus that number, and flipping your pile gives you exactly 10 minus that number too."
+      },
+      "wildcard": {
+        "q": "You made the crew! What is your pirate name?",
+        "a": "House pick: Captain Reply-All, terror of the seven inboxes."
+      }
     }
   ]
 }
