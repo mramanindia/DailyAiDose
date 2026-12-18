@@ -13,6 +13,13 @@
       "date": "2026-12-11",
       "message_id": "80150103333145",
       "revealed": true
+    },
+    {
+      "number": 3,
+      "id": "cat-video",
+      "date": "2026-12-18",
+      "message_id": "80150104937884",
+      "revealed": false
     }
   ]
 }
